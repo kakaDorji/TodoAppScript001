@@ -1,0 +1,27 @@
+{
+  "name": "taskmanager",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write \"**/*.{js,vue,json,css,md}\""
+  },
+  "dependencies": {
+    "axios": "^1.10.0",
+    "firebase": "^11.9.1",
+    "pinia": "^3.0.3",
+    "vue": "^3.4.15",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "autoprefixer": "^10.4.17",
+    "postcss": "^8.4.35",
+    "prettier": "^3.5.3",
+    "tailwindcss": "^3.4.1",
+    "vite": "^5.1.0"
+  }
+}

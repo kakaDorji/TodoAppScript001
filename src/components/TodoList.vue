@@ -19,28 +19,19 @@
         </tr>
       </thead>
       <tbody>
-        <tr
-          v-for="task in tasks"
-          :key="task.id"
-          class="hover:bg-gray-50 cursor-pointer"
-        >
+        <tr v-for="task in tasks" :key="task.id" class="hover:bg-gray-50 cursor-pointer">
           <td class="border border-gray-300 px-4 py-2">{{ task.title }}</td>
           <td class="border border-gray-300 px-4 py-2">
             {{ task.description }}
           </td>
           <td class="border border-gray-300 px-4 py-2">{{ task.status }}</td>
           <td class="border border-gray-300 px-4 py-2 text-center space-x-2">
-            <button
-              @click="handleEditTask(task)"
-              class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-md"
-            >
+            <button @click="handleEditTask(task)"
+              class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-md">
               Edit
             </button>
-            <button
-              :disabled="deletingTaskId === task.id"
-              @click="deleteTask(task.id)"
-              class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md"
-            >
+            <button :disabled="deletingTaskId === task.id" @click="deleteTask(task.id)"
+              class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md">
               {{ deletingTaskId === task.id ? "Deleting..." : "Delete" }}
             </button>
           </td>
@@ -53,6 +44,8 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 const emit = defineEmits(["updateTasks"]);
 const errorMessage = ref("");
 const successMessage = ref("");
@@ -62,7 +55,7 @@ const tasks = ref([]);
 
 const fetchTasks = async () => {
   try {
-    const res = await fetch("/api", {
+    const res = await fetch(API_BASE_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -98,7 +91,7 @@ const deleteTask = async (taskId) => {
     deletingTaskId.value = taskId;
 
     try {
-      const res = await fetch("/api", {
+      const res = await fetch(API_BASE_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
